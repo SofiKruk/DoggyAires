@@ -90,20 +90,20 @@ struct InicioView: View {
                         Button{
                             if !email.isEmpty && !password.isEmpty{
                                 if (!email.contains(".") || !email.contains("@")) && password.count < 8{
-                                    messageForUser = "Почта введена некорректно\n" + "Пароль должен содержать не менее 8 символов"
+                                    messageForUser = "Invalid email address\n" + "Password must be at least 8 characters"
                                 }else if password.count < 8{
-                                    messageForUser = "Пароль должен содержать не менее 8 символов"
+                                    messageForUser = "Password must be at least 8 characters"
                                 }else if !email.contains("@") || !email.contains("."){
-                                    messageForUser = "Почта введена некорректно"
+                                    messageForUser = "Invalid email address"
                                 }else{
-                                    messageForUser = "Вы вошли в аккаунт"
+                                    messageForUser = "Looks good! Sign-in is coming soon"
                                 }
                             }else if email.isEmpty && password.isEmpty{
-                                messageForUser = "Введите почту и пароль"
+                                messageForUser = "Enter your email and password"
                             }else if email.isEmpty{
-                                messageForUser = "Введите почту"
+                                messageForUser = "Enter your email"
                             }else if  password.isEmpty{
-                                messageForUser = "Введите пароль"
+                                messageForUser = "Enter your password"
                             }
                         } label: {
                             Text("Enter")
